@@ -1,0 +1,16 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configmap-carla
+  namespace: minha-aplicacao-carla
+data:
+  index.html: |
+    <html>
+      <head><title>Minha Página</title></head>
+      <body>
+        <h1>Olá, Carla! Você conseguiu. 🚀</h1>
+        <p>Essa é sua página servida via Nginx + ConfigMap!</p>
+      </body>
+    </html>
+

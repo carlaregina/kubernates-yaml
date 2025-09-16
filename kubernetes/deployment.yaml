@@ -14,9 +14,31 @@ spec:
         app: minha-app
     spec:
       containers:
-        - name: nginx-container
-          image: nginx:latest
-          ports:
-            - containerPort: 80
+      - name: nginx-container
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+            - name: html-volume
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: html-volume
+          configMap:
+            name: configmap-carla
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: minha-app-service-carla
+  namespace: minha-aplicacao-carla
+spec:
+  selector:
+    app: minha-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
 
 
